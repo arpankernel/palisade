@@ -52,7 +52,7 @@ outputs:
 runs:
   using: composite
   steps:
-    - uses: astral-sh/setup-uv@bec219d24cd3e171d82865faccec33120bb574f4 # v10.1.0
+    - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
 
     # Inputs reach the shell only through env vars and are validated first:
     # never interpolated into the script, so a hostile input or ref cannot
@@ -112,7 +112,7 @@ runs:
         exit 0
 
     - if: always() && inputs.sarif == 'true' && steps.scan.outputs.sarif-file != ''
-      uses: github/codeql-action/upload-sarif@1c5b675653bb5c22dbe9b12b556ec555138e09fd # v4.38.1
+      uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
       with:
         sarif_file: ${{ steps.scan.outputs.sarif-file }}
         category: palisade
